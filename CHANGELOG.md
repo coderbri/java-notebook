@@ -1,5 +1,21 @@
 # Java Notebook • Changelog
 
+## December 15, 2026
+
+- Completed `03-java-spring/21-hoppers-receipt` (`org.learn.hoppersreceipt`):
+  - Switched the module to `war` packaging and added `tomcat-embed-jasper` plus the two Jakarta JSTL artifacts so Spring Boot can render JSP pages
+  - Created `src/main/webapp/WEB-INF/` and set `spring.mvc.view.prefix=/WEB-INF/` in `application.properties`
+  - Built a `@Controller` that adds the customer name, item name, price, description, and vendor to the `Model` and returns the `index.jsp` view
+  - Rendered the receipt in `index.jsp` with Expression Language, `<c:out>`, and `<fmt:formatNumber>` to show the price as currency
+  - Ran the app with a Maven run configuration (`spring-boot:run`) and fixed IntelliJ trying to run the module as a Gradle project
+  - Added a module `README.md` with a screenshot spot (images live in the project's `assets/` folder) and a standalone `DOCUMENTATION.md` explaining the controller, the model, and the JSP
+- Added `notes/07-spring-boot-jsp-setup.md` covering the JSP setup checklist, JAR vs. WAR, dependency roles, the `WEB-INF` folder, view configuration, and how JSP relates to React
+- Updated the phase 03 `README.md`: added project 21 with a summary, added a "Reference notes" section, extended "How the projects build on each other," and fixed the project 19 documentation link
+- Updated the root `README.md`: added project 21 and `notes/07-spring-boot-jsp-setup.md` to the structure tree, broadened the phase 03 focus, and noted that JSP projects use `war` packaging
+- Updated `CLAUDE.md`: refreshed the current state through project 21 and added the Spring Boot conventions (packaging, documentation layout, run command)
+
+---
+
 ## November 16, 2026
 
 - Completed `03-java-spring/19-hellohuman` (`org.learn.hellohuman`):

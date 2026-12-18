@@ -1,6 +1,6 @@
 # Phase 03 • Java Spring
 
-The third chapter of the [Java Notebook](../README.md). After fundamentals and OOP, this phase moves into **Spring Boot**: building web applications that respond to requests in the browser, starting with routing and controllers.
+The third chapter of the [Java Notebook](../README.md). After fundamentals and OOP, this phase moves into **Spring Boot**: building web applications that respond to requests in the browser, starting with routing and controllers and moving on to rendering pages with JSP.
 
 > **Status:** 🚧 In progress
 
@@ -8,11 +8,12 @@ The third chapter of the [Java Notebook](../README.md). After fundamentals and O
 
 ## Projects
 
-| # | Project                                                        | Package                     | Focus                                                                        |
-|---|----------------------------------------------------------------|-----------------------------|------------------------------------------------------------------------------|
-| 18 | [Chéngyǔ: Routing Practice](./18-chengyu-routing)              | `org.learn.routingpractice` | Class-level and method-level `@RequestMapping`, plus a root redirect         |
-| 19 | [Hello Human](./19-hellohuman)                                 | `org.learn.hellohuman`      | `@RequestParam` query string parameters, one route with optional inputs      |
-| 20 | [Chéngyǔ: Path Variables](./20-chengyu-path-variables)         | `org.learn.pathvariables`   | `@PathVariable` routes, even/odd logic, and a custom `ErrorController` page  |
+| #  | Project                                                  | Package                     | Focus                                                                         |
+|----|----------------------------------------------------------|-----------------------------|-------------------------------------------------------------------------------|
+| 18 | [Chéngyǔ: Routing Practice](./18-chengyu-routing)        | `org.learn.routingpractice` | Class-level and method-level `@RequestMapping`, plus a root redirect          |
+| 19 | [Hello Human](./19-hellohuman)                           | `org.learn.hellohuman`      | `@RequestParam` query string parameters, one route with optional inputs       |
+| 20 | [Chéngyǔ: Path Variables](./20-chengyu-path-variables)   | `org.learn.pathvariables`   | `@PathVariable` routes, even/odd logic, and a custom `ErrorController` page   |
+| 21 | [Hopper's Receipt](./21-hoppers-receipt)                 | `org.learn.hoppersreceipt`  | `@Controller` and `Model`, JSP/JSTL views, and WAR packaging                  |
 
 *(This table grows as new projects are added.)*
 
@@ -24,7 +25,7 @@ A Spring Boot project for practicing the foundations of RESTful API development,
 
 ### 19 Hello Human
 
-A Spring Boot project for practicing query string parameters. A single `/hello` route greets "Human" by default, or a visitor by `name` and `last_name`, and repeats the greeting with a `times` parameter. Every parameter is an optional `@RequestParam`, so one handler covers every combination. The controller logic and the built-in methods it uses are explained in a standalone [`DOCUMENTATION.md`](./19-hello-human/DOCUMENTATION.md).
+A Spring Boot project for practicing query string parameters. A single `/hello` route greets "Human" by default, or a visitor by `name` and `last_name`, and repeats the greeting with a `times` parameter. Every parameter is an optional `@RequestParam`, so one handler covers every combination. The controller logic and the built-in methods it uses are explained in a standalone [`DOCUMENTATION.md`](./19-hellohuman/DOCUMENTATION.md).
 
 **Route:** `/hello` (query parameters: `name`, `last_name`, `times`)
 
@@ -34,12 +35,24 @@ A Spring Boot project that builds on project 18 by capturing values straight fro
 
 **New routes:** `/chengyu/travel/{city}`, `/chengyu/lotto/{number}`, and the `/error` page
 
+### 21 Hopper's Receipt
+
+A Spring Boot project for practicing how a controller renders data in the browser. Instead of returning text, a `@Controller` adds the receipt values (customer, item, price, description, vendor) to a `Model` and returns a view name, and a JSP page built with Expression Language and JSTL tags turns them into HTML. It is the first project that needs WAR packaging, extra dependencies (Jasper and JSTL), and a `webapp/WEB-INF` folder. The controller and the JSP are explained in a standalone [`DOCUMENTATION.md`](./21-hoppers-receipt/DOCUMENTATION.md).
+
+**Route:** `/` (renders the receipt page)
+
 ---
 
 ## How the projects build on each other
 - **18:** routing by *path*: mapping URLs to handler methods with class-level and method-level `@RequestMapping`.
 - **19:** routing by *input*: reading optional query string values with `@RequestParam` and handling every combination in a single route.
 - **20:** routing by *path value*: capturing values inside the URL with `@PathVariable`, and replacing the Whitelabel error page with a custom `ErrorController`.
+- **21:** routing to a *view*: returning a view name instead of text, passing data through the `Model`, and rendering it with JSP and JSTL.
+
+## Reference notes
+Plain markdown references from lecture material and project lessons, kept in [`notes/`](../notes):
+
+- [Spring Boot + JSP Setup](../notes/07-spring-boot-jsp-setup.md): JAR vs. WAR, dependency roles, `WEB-INF`, view configuration, and a setup checklist
 
 ---
 
@@ -52,7 +65,7 @@ cd 03-java-spring/<project-folder>
 mvn spring-boot:run
 ```
 
-Then open `http://localhost:8080` in a browser. Each project's README lists its routes and exact steps.
+Then open `http://localhost:8080` in a browser. Each project's README lists its routes and exact steps. JSP projects (21 onward) use WAR packaging and run the same way, from the module's own folder.
 
 **Requirements:** JDK 17 or later (developed with JDK 20) and Maven.
 

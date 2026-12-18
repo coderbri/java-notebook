@@ -29,6 +29,7 @@ java-notebook/
 │   ├── 18-chengyu-routing/
 │   ├── 19-hellohuman/
 │   ├── 20-chengyu-path-variables/
+│   ├── 21-hoppers-receipt/
 │   └── ... (more projects coming soon)
 ├── notes/
 │   ├── 01-variables-and-datatypes.md
@@ -36,15 +37,16 @@ java-notebook/
 │   ├── 03-loops-and-data-structures.md
 │   ├── 04-exceptions.md
 │   ├── 05-input-and-control-flow.md
-│   └── 06-encapsulation-and-access-modifiers.md
+│   ├── 06-encapsulation-and-access-modifiers.md
+│   └── 07-spring-boot-jsp-setup.md
 ├── setup-guide.md
 └── CHANGELOG.md
 ```
 
 Each topic module has its own `README.md` with notes on what it covers.
-The `notes/` folder holds plain markdown syntax references pulled from
-lecture material — not runnable code, just quick lookups when a syntax
-detail slips my mind mid-project.
+The `notes/` folder holds plain markdown references pulled from lecture
+material and project lessons (syntax lookups and setup checklists) — not
+runnable code, just quick lookups when a detail slips my mind mid-project.
 See [`setup-guide.md`](./setup-guide.md) for how the project is wired
 together and how new modules get added.
 
@@ -54,7 +56,7 @@ together and how new modules get added.
 |---|---|---|
 | [01 Java Fundamentals](./01-java-fundamentals) | ✅ Complete | Syntax, methods, collections, input handling, and exceptions across eight projects |
 | [02 Java OOP](./02-java-oop) | 🚧 In progress | Classes, objects, and the core OOP principles |
-| [03 Java Spring](./03-java-spring) | 🚧 In progress | Building web apps with Spring Boot: routing, query parameters, path variables, and custom error pages |
+| [03 Java Spring](./03-java-spring) | 🚧 In progress | Building web apps with Spring Boot: routing, query parameters, path variables, custom error pages, and JSP views |
 
 *(This table grows as new phases are added.)*
 
@@ -75,6 +77,8 @@ Spring Boot modules (phase 03) start an embedded server instead:
 cd 03-java-spring/18-chengyu-routing
 mvn spring-boot:run
 ```
+
+JSP projects (like `21-hoppers-receipt`) use `war` packaging and run the same way, from the module's own folder.
 
 Each module's README lists its exact command. You can also open the whole repo in IntelliJ and run any module's main class directly.
 
