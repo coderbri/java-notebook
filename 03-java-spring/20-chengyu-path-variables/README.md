@@ -38,6 +38,7 @@ The routes from project 18 are carried over unchanged. The new routes are the tw
 
 | Path | Method | Description |
 |---|---|---|
+| `/` | GET | Redirects to `/chengyu` so the root URL never shows an error page |
 | `/chengyu` | GET | Welcome page |
 | `/chengyu/yesterday` | GET | Yesterday's chéngyǔ |
 | `/chengyu/today` | GET | Today's chéngyǔ |
