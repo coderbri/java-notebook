@@ -30,6 +30,7 @@ java-notebook/
 │   ├── 19-hellohuman/
 │   ├── 20-chengyu-path-variables/
 │   ├── 21-hoppers-receipt/
+│   ├── 22-display-datetime/
 │   └── ... (more projects coming soon)
 ├── notes/
 │   ├── 01-variables-and-datatypes.md
@@ -56,7 +57,7 @@ together and how new modules get added.
 |---|---|---|
 | [01 Java Fundamentals](./01-java-fundamentals) | ✅ Complete | Syntax, methods, collections, input handling, and exceptions across eight projects |
 | [02 Java OOP](./02-java-oop) | 🚧 In progress | Classes, objects, and the core OOP principles |
-| [03 Java Spring](./03-java-spring) | 🚧 In progress | Building web apps with Spring Boot: routing, query parameters, path variables, custom error pages, and JSP views |
+| [03 Java Spring](./03-java-spring) | 🚧 In progress | Building web apps with Spring Boot: routing, query parameters, path variables, custom error pages, JSP views, and JSTL formatting with static CSS and JavaScript |
 
 *(This table grows as new phases are added.)*
 

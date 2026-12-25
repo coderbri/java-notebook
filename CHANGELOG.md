@@ -1,5 +1,19 @@
 # Java Notebook • Changelog
 
+## December 25, 2026
+
+- Completed `03-java-spring/22-display-datetime` (`org.learn.displaydatetime`):
+  - Built `MainController` with `@GetMapping` routes for `/`, `/date`, and `/time`, passing a raw `java.util.Date` through the `Model`
+  - Formatted the date and time in the JSPs with `<fmt:formatDate>`
+  - Added a shared `template.js` for the page alerts and a `style.css` with a starry night theme (Electrolize and Doto fonts)
+  - Added a module `README.md` with wireframe and screenshot sections and a standalone `DOCUMENTATION.md`
+- Updated `notes/07-spring-boot-jsp-setup.md`: added a copy-paste `pom.xml` snippet with the `war` packaging and the full dependencies block
+- Updated the phase 03 `README.md`: added project 22 with a summary, extended "How the projects build on each other," and updated the note 07 description in "Reference notes"
+- Updated the root `README.md`: added project 22 to the structure tree and broadened the phase 03 focus
+- Updated `CLAUDE.md`: refreshed the current state through project 22 and added the wireframe section to the Spring Boot README convention and the trailing-slash mapping, `fmt:formatDate`, and static resource lessons to the known issues
+- 
+---
+
 ## December 15, 2026
 
 - Completed `03-java-spring/21-hoppers-receipt` (`org.learn.hoppersreceipt`):
