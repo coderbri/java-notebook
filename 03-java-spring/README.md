@@ -14,6 +14,7 @@ The third chapter of the [Java Notebook](../README.md). After fundamentals and O
 | 19 | [Hello Human](./19-hellohuman)                           | `org.learn.hellohuman`      | `@RequestParam` query string parameters, one route with optional inputs       |
 | 20 | [Chéngyǔ: Path Variables](./20-chengyu-path-variables)   | `org.learn.pathvariables`   | `@PathVariable` routes, even/odd logic, and a custom `ErrorController` page   |
 | 21 | [Hopper's Receipt](./21-hoppers-receipt)                 | `org.learn.hoppersreceipt`  | `@Controller` and `Model`, JSP/JSTL views, and WAR packaging                  |
+| 22 | [Display Date Time](./22-display-date-time)              | `org.learn.displaydatetime` | JSTL date formatting in JSP views, plus external CSS and JavaScript           |
 
 *(This table grows as new projects are added.)*
 
@@ -41,6 +42,12 @@ A Spring Boot project for practicing how a controller renders data in the browse
 
 **Route:** `/` (renders the receipt page)
 
+### 22 Display Date Time
+
+A Spring Boot project that follows a wireframe to build three JSP pages: a dashboard with two links, a `/date` page, and a `/time` page. The controller passes a raw `java.util.Date` through the `Model`, and the templates format it with `<fmt:formatDate>`, so a front-end developer can change the display format without touching Java. One external script alerts which template is showing, based on the page path, and one external stylesheet gives all three pages a starry night theme. The controller, the JSP formatting, the script, and the stylesheet are explained in a standalone [`DOCUMENTATION.md`](./22-display-date-time/DOCUMENTATION.md).
+
+**Routes:** `/` (dashboard), `/date`, `/time`
+
 ---
 
 ## How the projects build on each other
@@ -48,11 +55,12 @@ A Spring Boot project for practicing how a controller renders data in the browse
 - **19:** routing by *input*: reading optional query string values with `@RequestParam` and handling every combination in a single route.
 - **20:** routing by *path value*: capturing values inside the URL with `@PathVariable`, and replacing the Whitelabel error page with a custom `ErrorController`.
 - **21:** routing to a *view*: returning a view name instead of text, passing data through the `Model`, and rendering it with JSP and JSTL.
+- **22:** formatting in the *view*: passing a raw `Date` and letting the JSP format it with JSTL, plus serving external CSS and JavaScript from `static/`. It also shows why trailing slashes matter in route mappings.
 
 ## Reference notes
 Plain markdown references from lecture material and project lessons, kept in [`notes/`](../notes):
 
-- [Spring Boot + JSP Setup](../notes/07-spring-boot-jsp-setup.md): JAR vs. WAR, dependency roles, `WEB-INF`, view configuration, and a setup checklist
+- [Spring Boot + JSP Setup](../notes/07-spring-boot-jsp-setup.md): JAR vs. WAR, dependency roles, a copy-paste `pom.xml` snippet, `WEB-INF`, view configuration, and a setup checklist
 
 ---
 
