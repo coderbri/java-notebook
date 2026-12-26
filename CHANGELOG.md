@@ -1,5 +1,19 @@
 # Java Notebook • Changelog
 
+## December 26, 2026
+
+- Completed `03-java-spring/23-fruity-loops` (`org.learn.fruityloops`):
+  - Built an `Item` model and an `ItemController` that passes a list of fruits through the `Model`
+  - Rendered the Fruit Store table with `<c:forEach>`, `<c:out>`, and `<fmt:formatNumber>`
+  - Colored fruits starting with "G" orange using `fn:startsWith`
+  - Styled the page with an island-inspired pastel theme
+  - Added a module `README.md` and a standalone `DOCUMENTATION.md`
+- Updated the phase 03 `README.md`: added project 23 and fixed the project 22 folder links
+- Updated the root `README.md`: added project 23 and broadened the phase 03 focus
+- Updated `CLAUDE.md`: refreshed the current state, added two known issues, and added the end-of-project checklist (JavaDoc, docs, and commit messages)
+
+---
+
 ## December 25, 2026
 
 - Completed `03-java-spring/22-display-datetime` (`org.learn.displaydatetime`):

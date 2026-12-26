@@ -20,6 +20,10 @@ architecture/setup details live in `setup-guide.md`.
 - Code comments: `/** ... */` block style written as brief complete sentences, not single-line `//`. Class-level block uses `@file` and `@description`; method-level blocks give a short description plus `@param`/`@return` where they add clarity
 - Run plain Java modules with `mvn compile exec:java -Dexec.mainClass="<package>.<MainClass>"` from the module directory; run Spring Boot modules with `mvn spring-boot:run` from the module directory
 - Spring controllers: `@RestController` when returning text or data, `@Controller` when returning a view name (JSP). Use `produces = MediaType.TEXT_PLAIN_VALUE` on routes that echo user input
+- End of every project, in this order:
+    1. Add brief JavaDoc comments to the Java classes and methods, following the code comment style above
+    2. Write the module `README.md` and `DOCUMENTATION.md`, then update the phase README, root `README.md`, `CHANGELOG.md`, and this file
+    3. Draft two separate commit messages. Project (module code, its docs, and assets): `feat(spring): add NN-topic-name ...` (scope follows the phase). Repo docs (phase README, root README, CHANGELOG, CLAUDE.md, notes): `docs: ... for project NN`
 - Changelog (`CHANGELOG.md`): "Month DD, YYYY" headings, newest first, entries separated by `---` with a blank line before each `---`; log each completed topic and note any notes/, README, and CLAUDE.md updates
 - `notes/` folder at repo root — plain markdown references from lecture notes and project lessons (syntax lookups and setup checklists), NOT a Maven module (no pom.xml inside it, ignored by the reactor build). One file per topic cluster; merge related lecture files into an existing note if they cover the same cluster, only create a new file for a genuinely new topic. Notes carry short "In practice" callouts pointing to the topic modules that use the concept
 - New modules created via IntelliJ: **Java + Maven** (NOT "Maven Archetype" generator — caused issues before). Spring Boot modules come from Spring Initializr
@@ -27,10 +31,10 @@ architecture/setup details live in `setup-guide.md`.
 
 ## Current state
 *(update this section as you go — this is the part that goes stale fastest)*
-- Last completed: `03-java-spring/22-display-date-time` (December 25, 2026)
+- Last completed: `03-java-spring/23-fruity-loops` (December 26, 2026)
 - Phase 01 topics done (phase complete): `01-first-java`, `02-cafe-java`, `03-alfred-bot`, `04-cafe-business-logic`, `05-puzzling`, `06-map-of-hashmatique`, `07-list-of-exceptions`, `08-numbers-game`
 - Phase 02 projects done: `09-orders-and-items` (`com.learn.ordersitems`), `10-baristas-challenge` (`com.learn.baristachallenge`), `11-bankaccount` (`com.learn.bankaccount`). `12 Coffeedore 64` is listed as upcoming; phase 02 is paused while I work through phase 03
-- Phase 03 projects done: `18-chengyu-routing` (`org.learn.routingpractice`), `19-hellohuman` (`org.learn.hellohuman`), `20-chengyu-path-variables` (`org.learn.pathvariables`), `21-hoppers-receipt` (`org.learn.hoppersreceipt`), `22-display-date-time` (`org.learn.displaydatetime`)
+- Phase 03 projects done: `18-chengyu-routing` (`org.learn.routingpractice`), `19-hellohuman` (`org.learn.hellohuman`), `20-chengyu-path-variables` (`org.learn.pathvariables`), `21-hoppers-receipt` (`org.learn.hoppersreceipt`), `22-display-datetime` (`org.learn.displaydatetime`), `23-fruity-loops` (`org.learn.fruityloops`)
 - Notes folder: `01-variables-and-datatypes.md`, `02-modularization.md`, `03-loops-and-data-structures.md`, `04-exceptions.md`, `05-input-and-control-flow.md`, `06-encapsulation-and-access-modifiers.md`, `07-spring-boot-jsp-setup.md`
 - Currently working on: Phase 03 (`03-java-spring`)
 - Next planned topic/phase: the next Phase 03 project, then return to the remaining Phase 02 projects
@@ -46,6 +50,8 @@ architecture/setup details live in `setup-guide.md`.
 - CSS, JavaScript, and images go in `src/main/resources/static` (served from `/css/...` and `/js/...`), not in `WEB-INF`
 - If IntelliJ tries to run a Maven module with Gradle ("does not contain a Gradle build"), unlink the Gradle project in the Gradle tool window and use a Maven run configuration (`spring-boot:run`, working directory = the module folder)
 - This repo's Spring Boot version uses `org.springframework.boot.webmvc.error.ErrorController` (the Spring Boot 4 package location); older tutorials show a different import
+- Controllers must sit in the application class's package or below it; otherwise they are not scanned and the route shows a Whitelabel Error
+- A model attribute name that does not match the JSP's `${...}` renders nothing and throws no error
 
 ## Open questions / not yet decided
 *(things you're still figuring out — delete once resolved)*

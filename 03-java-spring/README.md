@@ -14,7 +14,8 @@ The third chapter of the [Java Notebook](../README.md). After fundamentals and O
 | 19 | [Hello Human](./19-hellohuman)                           | `org.learn.hellohuman`      | `@RequestParam` query string parameters, one route with optional inputs       |
 | 20 | [Chéngyǔ: Path Variables](./20-chengyu-path-variables)   | `org.learn.pathvariables`   | `@PathVariable` routes, even/odd logic, and a custom `ErrorController` page   |
 | 21 | [Hopper's Receipt](./21-hoppers-receipt)                 | `org.learn.hoppersreceipt`  | `@Controller` and `Model`, JSP/JSTL views, and WAR packaging                  |
-| 22 | [Display Date Time](./22-display-date-time)              | `org.learn.displaydatetime` | JSTL date formatting in JSP views, plus external CSS and JavaScript           |
+| 22 | [Display Date Time](./22-display-datetime)              | `org.learn.displaydatetime` | JSTL date formatting in JSP views, plus external CSS and JavaScript           |
+| 23 | [Fruity Loops](./23-fruity-loops)                       | `org.learn.fruityloops`     | Model classes and `<c:forEach>` to render a list of objects                   |
 
 *(This table grows as new projects are added.)*
 
@@ -44,9 +45,15 @@ A Spring Boot project for practicing how a controller renders data in the browse
 
 ### 22 Display Date Time
 
-A Spring Boot project that follows a wireframe to build three JSP pages: a dashboard with two links, a `/date` page, and a `/time` page. The controller passes a raw `java.util.Date` through the `Model`, and the templates format it with `<fmt:formatDate>`, so a front-end developer can change the display format without touching Java. One external script alerts which template is showing, based on the page path, and one external stylesheet gives all three pages a starry night theme. The controller, the JSP formatting, the script, and the stylesheet are explained in a standalone [`DOCUMENTATION.md`](./22-display-date-time/DOCUMENTATION.md).
+A Spring Boot project that follows a wireframe to build three JSP pages: a dashboard with two links, a `/date` page, and a `/time` page. The controller passes a raw `java.util.Date` through the `Model`, and the templates format it with `<fmt:formatDate>`, so a front-end developer can change the display format without touching Java. One external script alerts which template is showing, based on the page path, and one external stylesheet gives all three pages a starry night theme. The controller, the JSP formatting, the script, and the stylesheet are explained in a standalone [`DOCUMENTATION.md`](./22-display-datetime/DOCUMENTATION.md).
 
 **Routes:** `/` (dashboard), `/date`, `/time`
+
+### 23 Fruity Loops
+
+A Spring Boot project that renders a Fruit Store table from a list of `Item` objects. The controller passes the list through the `Model`, `<c:forEach>` builds one row per fruit, and `fn:startsWith` colors the "G" fruits orange. The classes and JSP tags are explained in a standalone [`DOCUMENTATION.md`](./23-fruity-loops/DOCUMENTATION.md).
+
+**Route:** `/` (renders the store page)
 
 ---
 
@@ -56,6 +63,7 @@ A Spring Boot project that follows a wireframe to build three JSP pages: a dashb
 - **20:** routing by *path value*: capturing values inside the URL with `@PathVariable`, and replacing the Whitelabel error page with a custom `ErrorController`.
 - **21:** routing to a *view*: returning a view name instead of text, passing data through the `Model`, and rendering it with JSP and JSTL.
 - **22:** formatting in the *view*: passing a raw `Date` and letting the JSP format it with JSTL, plus serving external CSS and JavaScript from `static/`. It also shows why trailing slashes matter in route mappings.
+- **23:** looping in the *view*: passing a list of objects and rendering it with `<c:forEach>`, reading each field through its getter.
 
 ## Reference notes
 Plain markdown references from lecture material and project lessons, kept in [`notes/`](../notes):
