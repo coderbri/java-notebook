@@ -1,0 +1,86 @@
+/**
+ * @file style.css
+ * @description Styles the Fruit Store page with soft pastel colors and rounded shapes.
+ */
+body {
+    margin: 0;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 56px 20px;
+    background: radial-gradient(circle, #C4EBDD 7px, transparent 8px) 0 0 / 44px 44px, #AFE1D2;
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    color: #5E4A36;
+}
+
+.panel {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 32px 32px 36px;
+    border-radius: 56px;
+    background: #FFF9E3;
+    box-shadow: 0 8px 0 #7FC4B1;
+}
+
+h1 {
+    width: fit-content;
+    margin: 0 auto 24px;
+    padding: 4px 32px;
+    border-radius: 999px;
+    background: #FFE08A;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 40px;
+    margin: 0 auto 10px;
+}
+
+/** The challenge label sits in a small pill under the title. */
+.challenge {
+    width: fit-content;
+    margin: 0 auto 16px;
+    padding: 4px 16px;
+    border-radius: 999px;
+    background: #E3F4C9;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+th {
+    padding: 0 22px;
+    font-size: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 14px 22px;
+}
+
+th:last-child,
+td:last-child {
+    text-align: right;
+}
+
+td:first-child {
+    border-radius: 999px 0 0 999px;
+}
+
+td:last-child {
+    border-radius: 0 999px 999px 0;
+}
+
+/** The row colors repeat every four fruits. */
+tbody tr:nth-child(4n+1) { background: #E3F4C9; }
+tbody tr:nth-child(4n+2) { background: #FFEDB8; }
+tbody tr:nth-child(4n+3) { background: #FFE0E6; }
+tbody tr:nth-child(4n)   { background: #D9EEFA; }
+
+/** Fruits that start with the letter G use orange text. */
+.g-fruit {
+    color: #A84800;
+}
