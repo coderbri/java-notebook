@@ -1,0 +1,47 @@
+/**
+ * @file style.css
+ * @description Vintage literary theme for the Reading Archive visit counter.
+ */
+
+/** The palette and fonts from the moodboard. */
+:root {
+  --forest-ink: #252C27;
+  --antique-parchment: #E8DFCE;
+  --weathered-taupe: #A69A83;
+  --walnut-brown: #765747;
+  --faded-linen: #C5B99F;
+  --muted-terracotta: #9A5C50;
+
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "Libre Baskerville", serif;
+  --font-stamp: "Courier Prime", monospace;
+}
+
+/** The page centers the card and its controls. */
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; background: #F4EEE2; color: var(--forest-ink); font-family: var(--font-body); text-align: center; }
+
+/** The notched card frame stretches to fit its content. */
+.card { position: relative; width: min(640px, 94vw); min-height: 300px; }
+.frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frame path { fill: var(--antique-parchment); stroke: var(--walnut-brown); stroke-width: 2; }
+.frame rect { fill: none; stroke: var(--weathered-taupe); }
+.content { position: relative; padding: 28px 32px; display: flex; flex-direction: column; align-items: center; }
+
+/** Headings and the star divider. */
+h1 { margin: 0; font: 600 24px var(--font-display); letter-spacing: .14em; }
+.rule { position: relative; width: min(340px, 100%); height: 1px; margin: 12px 0; background: var(--walnut-brown); }
+.rule::after { content: "\2726"; position: absolute; left: 50%; top: -9px; transform: translateX(-50%); padding: 0 8px; background: var(--antique-parchment); font-size: 14px; }
+.subtitle { margin: 0; font: italic 500 24px var(--font-display); }
+
+/** The total sits beside the visit log and wraps on narrow screens. */
+.record { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px; }
+.total, .log { display: flex; flex-direction: column; align-items: center; }
+.number { margin-bottom: 8px; font: 600 80px/1 var(--font-display); }
+.label { font-size: 12px; letter-spacing: .16em; }
+.log { gap: 8px; padding-left: 24px; border-left: 1px solid var(--weathered-taupe); color: var(--walnut-brown); }
+.stamp { padding: 4px 10px; border: 2px solid var(--muted-terracotta); color: var(--muted-terracotta); font: 20px var(--font-stamp); text-transform: uppercase; transform: rotate(-3deg); }
+
+/** Links and buttons share one style. */
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 1px solid var(--forest-ink); border-radius: 8px; background: transparent; color: var(--forest-ink); font: 14px var(--font-body); text-decoration: none; cursor: pointer; }
+.button.solid { background: var(--forest-ink); color: var(--antique-parchment); }
