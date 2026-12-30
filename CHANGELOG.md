@@ -1,5 +1,18 @@
 # Java Notebook • Changelog
 
+## December 29, 2026
+
+- Completed `03-java-spring/24-counter` (`org.learn.counter`):
+  - Built `MainController` to record visit dates in `HttpSession`, with routes to view, add two, and reset
+  - Built `index.jsp` as a front desk and `counter.jsp` as the Reading Archive, with date stamps via `<c:forEach>` and `<fmt:formatDate>`
+  - Added a vintage literary `style.css`
+  - Added a module `README.md` and a standalone `DOCUMENTATION.md`
+- Updated the phase 03 `README.md`: added project 24
+- Updated the root `README.md`: added project 24 and session tracking to the phase 03 focus
+- Updated `CLAUDE.md`: refreshed the current state and added session notes to the known issues
+
+---
+
 ## December 26, 2026
 
 - Completed `03-java-spring/23-fruity-loops` (`org.learn.fruityloops`):

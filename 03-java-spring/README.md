@@ -16,6 +16,7 @@ The third chapter of the [Java Notebook](../README.md). After fundamentals and O
 | 21 | [Hopper's Receipt](./21-hoppers-receipt)                 | `org.learn.hoppersreceipt`  | `@Controller` and `Model`, JSP/JSTL views, and WAR packaging                  |
 | 22 | [Display Date Time](./22-display-datetime)              | `org.learn.displaydatetime` | JSTL date formatting in JSP views, plus external CSS and JavaScript           |
 | 23 | [Fruity Loops](./23-fruity-loops)                       | `org.learn.fruityloops`     | Model classes and `<c:forEach>` to render a list of objects                   |
+| 24 | [Counter](./24-counter)                                  | `org.learn.counter`         | `HttpSession` to remember a visitor between requests, plus POST and redirect  |
 
 *(This table grows as new projects are added.)*
 
@@ -55,6 +56,12 @@ A Spring Boot project that renders a Fruit Store table from a list of `Item` obj
 
 **Route:** `/` (renders the store page)
 
+### 24 Counter
+
+A Spring Boot project for practicing sessions, styled as a vintage library card called the Reading Archive. Each visit to the front desk is saved in `HttpSession` as a date, and the archive shows the total with the latest date stamps. Visitors can add two visits or reset the log, and each action redirects back to the archive. The controller logic and the built-in methods are explained in a standalone [`DOCUMENTATION.md`](./24-counter/DOCUMENTATION.md).
+
+**Routes:** `/` (front desk), `/counter` (archive), and POST `/double` and `/reset`
+
 ---
 
 ## How the projects build on each other
@@ -64,6 +71,7 @@ A Spring Boot project that renders a Fruit Store table from a list of `Item` obj
 - **21:** routing to a *view*: returning a view name instead of text, passing data through the `Model`, and rendering it with JSP and JSTL.
 - **22:** formatting in the *view*: passing a raw `Date` and letting the JSP format it with JSTL, plus serving external CSS and JavaScript from `static/`. It also shows why trailing slashes matter in route mappings.
 - **23:** looping in the *view*: passing a list of objects and rendering it with `<c:forEach>`, reading each field through its getter.
+- **24:** remembering the *visitor*: keeping data between requests with `HttpSession`, and changing it with a POST followed by a redirect.
 
 ## Reference notes
 Plain markdown references from lecture material and project lessons, kept in [`notes/`](../notes):
